@@ -1,1 +1,1 @@
-Just polcy
+Just policy
