@@ -1,0 +1,6 @@
+Source: https://docs.oracle.com/en/cloud/cloud-at-customer/occ-get-started/oracle-cloud-customer-subscriptions.html
+Page title: About Oracle Cloud at Customer Subscriptions (Getting Started with Oracle Cloud at Customer)
+Retrieved: 2026-10-29, read in Chrome; text transcribed as extracted, not an official copy.
+
+A subscription to Oracle Cloud at Customer consists of both a hardware subscription and a software subscription. Both are required to run Oracle Cloud in your data center.
+Review the following topics to know more about the subscription types: About Hardware Subscription; About Software Subscription.

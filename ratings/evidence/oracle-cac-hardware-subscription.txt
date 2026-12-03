@@ -1,0 +1,8 @@
+Source: https://docs.oracle.com/en/cloud/cloud-at-customer/occ-get-started/hardware-subscription.html
+Page title: About Hardware Subscription (Getting Started with Oracle Cloud at Customer)
+Retrieved: 2026-10-29, read in Chrome; text transcribed as extracted, not an official copy.
+
+The Cloud at Customer hardware subscription consists of:
+- The hardware required to run the Oracle Cloud control plane, which is the base software stack required to run Oracle Cloud.
+- The optional hardware required for additional compute nodes, object storage, or block storage.
+- Optional hardware required if you are subscribing to Exadata Cloud at Customer.

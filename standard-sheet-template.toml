@@ -1,0 +1,70 @@
+# Smech Labs Hardware Risk Rating: Standard Sheet (template)
+#
+# Needed for EVERY level (1 to 6). Fill in every field and attach the
+# contracts and other evidence, then run:
+#     python3 rate-from-sheet.py <this-file>
+# If the result would be Level 5 or 6 you must also fill in the legal
+# verification sheet and run:
+#     python3 rate-from-sheet.py <this-file> --legal <legal-sheet>
+# The rating comes out of the parser, not from anyone's opinion.
+#
+# Leave nothing blank. "unknown" is allowed only for an axis score and counts
+# as score 2. A blank finding or source makes the sheet invalid.
+
+# Required when the result is Level 4: where the data and configuration live,
+# how they are exported, the replacement, and roughly how long the move takes.
+# (Keep this line above the first [table]; below it, TOML would file it under
+# that table.)
+exit_plan = ""
+
+[item]
+name = ""            # the product or provider
+class = ""           # "physical" or "hosted"
+version = ""         # product version, contract version or region
+assessed_on = ""     # YYYY-MM-DD
+
+[assessor]
+name = ""
+role = ""            # who filled in this sheet
+
+# Contracts, terms of service, data-processing agreements, datasheets: every
+# document you relied on. path is relative to this sheet. Run the parser once;
+# for any wrong or empty sha256 it prints the file's real hash to paste here.
+[[documents]]
+title = ""
+version = ""
+date = ""
+path = ""
+sha256 = ""
+
+# Axes A to F, as in the framework. score is 1 to 4, or the severe band: 5 if class is "hosted", 6 if "physical" (the other is rejected), or "unknown".
+# finding: what you found. source: the clause, article or page it comes from.
+[axes.A]             # Legal compliance
+score = ""
+finding = ""
+source = ""
+
+[axes.B]             # Jurisdiction exposure
+score = ""
+finding = ""
+source = ""
+
+[axes.C]             # Ownership and control
+score = ""
+finding = ""
+source = ""
+
+[axes.D]             # Lock-in and exit
+score = ""
+finding = ""
+source = ""
+
+[axes.E]             # Openness
+score = ""
+finding = ""
+source = ""
+
+[axes.F]             # Availability and data access
+score = ""
+finding = ""
+source = ""

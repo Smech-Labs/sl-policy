@@ -1,0 +1,22 @@
+Comparison of Oracle Cloud Services Agreements, performed 2026-10-29 by Claude for Smech.
+Method: pdftotext of each PDF, page headers/footers removed, text split into numbered sub-clauses (n.m), compared with difflib.
+
+Files compared (sha256):
+  RO v062223 EN  ee1f1d3ca493c99a0d33e526731d9b87341e7a979a32d2f2e5d5437dcb4377cc  (Oracle Romania SRL)
+  RS v062223 EN  6815d81a8107cf1a701e7bee24c0bee345b3778752ae7755dcec4866bd39d6d6  (Serbia/Montenegro)
+  US v040119 EN  aa8e25491129904a7b57a4054fb32b5bffeb6e7ebb202d26ce5b9e398f69df80  (Oracle America, 2019)
+
+Results
+  1. RO vs RS (same vintage): all 48 numbered sub-clauses present in both; 46 identical or near-identical.
+     The other two (13.2, 20.6) differ only because the splitter ran past a page footer; the wording matches.
+  2. Section 12 "Hardware Devices" (including 12.5, title transfer) is identical in RO and RS: it comes from
+     Oracle's shared template and is not a Romanian addition.
+  3. US v040119 has no Hardware Devices section (11 Service Monitoring is followed directly by 12 Export), so the
+     hardware clauses were added to the template between 2019 and 2023. The US file is a different vintage, so it
+     is used only for that finding, not for line-by-line differences.
+  4. The only Romania-specific addition found is section 21 "Negotiated Clauses": the parties confirm the agreement
+     was negotiated between professionals and expressly consent to every clause, including liability limits, the
+     right to suspend performance and applicable law, citing Art. 1203 of the Romanian Civil Code. The RS version
+     ends at 20.6.
+  5. Section 12.5 defines a Hardware Device as hardware that is managed by or used as part of the Services AND
+     designated as a Hardware Device by Oracle; title passes on delivery unless the order says otherwise.

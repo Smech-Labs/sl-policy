@@ -1,0 +1,84 @@
+# Smech Labs Hardware Risk Rating: Legal Verification Sheet (template)
+#
+# Needed IN ADDITION to the standard sheet when the standard sheet's worst
+# axis is 5 or 6. Level 5 and 6 can only be assigned from both sheets, with the
+# contracts attached. Fill in every field, have the reviewers sign, then run:
+#     python3 rate-from-sheet.py <standard-sheet> --legal <this-file>
+#
+# The reviewers' axis scores below replace the standard sheet's scores. They
+# may confirm, raise or lower the level. This is not legal advice from Smech
+# Labs: it records what the named reviewers found and signed.
+
+# Must match the standard sheet exactly (name, class, version).
+[item]
+name = ""
+class = ""
+version = ""
+
+# At least these three disciplines, each signed by a named reviewer:
+# "contract", "eu_ro_law" and "us_law". "data_protection" is optional.
+# One reviewer per entry; add more entries as needed.
+[[reviewers]]
+name = ""
+discipline = ""      # contract | eu_ro_law | us_law | data_protection
+affiliation = ""
+signed = false       # true only when the reviewer has signed this sheet
+
+[[reviewers]]
+name = ""
+discipline = ""
+affiliation = ""
+signed = false
+
+[[reviewers]]
+name = ""
+discipline = ""
+affiliation = ""
+signed = false
+
+# Every document the reviewers actually read, with file path and SHA-256.
+[[documents]]
+title = ""
+version = ""
+date = ""
+path = ""
+sha256 = ""
+
+# The reviewers' own axis scores, findings and sources (clause, article, page).
+[axes.A]             # Legal compliance
+score = ""
+finding = ""
+source = ""
+
+[axes.B]             # Jurisdiction exposure
+score = ""
+finding = ""
+source = ""
+
+[axes.C]             # Ownership and control
+score = ""
+finding = ""
+source = ""
+
+[axes.D]             # Lock-in and exit
+score = ""
+finding = ""
+source = ""
+
+[axes.E]             # Openness
+score = ""
+finding = ""
+source = ""
+
+[axes.F]             # Availability and data access
+score = ""
+finding = ""
+source = ""
+
+# The reviewers' legal determination. Each answer is "yes", "no" or "unclear",
+# with the law and article it rests on.
+[determination]
+breach_eu_ro_law = ""
+breach_eu_ro_law_basis = ""
+breach_us_law = ""
+breach_us_law_basis = ""

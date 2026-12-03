@@ -1,0 +1,107 @@
+# DRAFT standard sheet: Oracle Compute Cloud@Customer (updated 2026-10-29 after reading Oracle's Romanian Cloud Services Agreement)
+#
+# STATUS: not a rating. The worst axis is 6 (severe band, Physical) and there is no legal verification
+# sheet, so the parser refuses to assign a level. Still unread: the customer's
+# actual ORDER (which can override the CSA on hardware title, term and
+# retrieval), the Cloud@Customer Service Specifications, the Data Processing
+# Agreement, and the Oracle Hardware Warranty and support policies.
+#
+# Tags used below. CONFIRMED: stated in a document attached to this sheet.
+# REPORTED: from a third party or an unread Oracle page. UNVERIFIED: Smech's or
+# Claude's reading, general knowledge, or an absence of evidence.
+#
+# Keep this line above the first [table]; below it, TOML files it under that table.
+exit_plan = ""
+
+# Questions for the legal reviewers (contract, EU/Romanian law, US law). Kept above
+# the first [table]. Smech's concern, recorded as the starting point: Smech Labs
+# would not own the rack but would hold it on a multi-year contract.
+legal_review_questions = [
+  "Ownership: is the Compute Cloud@Customer rack a Hardware Device under CSA 12.5 (designated by Oracle, title passes on delivery) or does the order keep title with Oracle? What does the order say about term, removal and buyout?",
+  "Data Act, switching (Chapter VI): does a 48-month fixed term with end-of-term removal of the rack respect the notice, transition and switching-charge rules (charges phase out 12 January 2027)?",
+  "Data Act Article 32 and GDPR Chapter V: given the persistent link to Oracle's OCI tenancy and a US parent, are the safeguards against unlawful third-country government access and the transfer terms adequate? (needs the DPA)",
+  "Romanian Civil Code Art. 1203 and CSA section 21: does the express-consent clause defeat an unfair-standard-term challenge to the liability cap (7.1, 7.2) and the suspension rights (9.3)?",
+  "US law: can a US-parent control plane be compelled to give access to data or to disable the rack (CLOUD Act or otherwise)?",
+]
+
+[item]
+name = "Oracle Compute Cloud@Customer"
+class = "physical"
+version = "CSA v062223 (Oracle Romania SRL); order and service specifications unseen"
+assessed_on = "2026-10-29"
+
+[assessor]
+name = "Claude, drafting for Smech"
+role = "Draft from public Oracle documents. Not a legal reviewer"
+
+[[documents]]
+title = "Oracle Cloud Services Agreement, Oracle Romania SRL, English, v062223 (https://www.oracle.com/contracts/docs/cloud_csa_offline_v062223_ro_eng.pdf)"
+version = "v062223"
+date = "2026-10-29"
+path = "evidence/oracle-csa-romania-v062223-en.pdf"
+sha256 = "ee1f1d3ca493c99a0d33e526731d9b87341e7a979a32d2f2e5d5437dcb4377cc"
+
+[[documents]]
+title = "Oracle docs: About Hardware Subscription (Cloud at Customer)"
+version = "web page, read 2026-10-29"
+date = "2026-10-29"
+path = "evidence/oracle-cac-hardware-subscription.txt"
+sha256 = "9ca7ab5de34f57a3472c87755df686d99ba0b0c71d1674813c41cc9437d34543"
+
+[[documents]]
+title = "Oracle docs: About Oracle Cloud at Customer Subscriptions"
+version = "web page, read 2026-10-29"
+date = "2026-10-29"
+path = "evidence/oracle-cac-subscriptions.txt"
+sha256 = "76c92232456d97018f2f9ab004c73eb75dcf9770bcb7651f364c882c8e73b93a"
+
+[[documents]]
+title = "Oracle Cloud Services Agreement, Serbia/Montenegro, English, v062223 (comparison copy: same vintage as the Romanian one)"
+version = "v062223"
+date = "2026-10-29"
+path = "evidence/oracle-csa-serbia-v062223-en.pdf"
+sha256 = "6815d81a8107cf1a701e7bee24c0bee345b3778752ae7755dcec4866bd39d6d6"
+
+[[documents]]
+title = "Oracle Cloud Services Agreement, US (Oracle America), English, v040119 (comparison copy: older, has no Hardware Devices section)"
+version = "v040119"
+date = "2026-10-29"
+path = "evidence/oracle-csa-us-v040119-en.pdf"
+sha256 = "aa8e25491129904a7b57a4054fb32b5bffeb6e7ebb202d26ce5b9e398f69df80"
+
+[[documents]]
+title = "Claude's clause-by-clause comparison of the three CSAs (notes)"
+version = "1"
+date = "2026-10-29"
+path = "evidence/csa-comparison-notes.txt"
+sha256 = "d6dfa42e54da614034f98f023f2adb07636ca60e5327aae7e9c5eabbc6731d04"
+
+[axes.A]             # Legal compliance
+score = 3
+finding = "CONFIRMED: the contracting party is Oracle Romania SRL (Bucharest). The agreement is governed by Romanian law with exclusive jurisdiction in the Bucharest courts (section 15). Section 5.2 incorporates a Data Processing Agreement and Oracle privacy policies for personal data. UNVERIFIED: the DPA itself was not read, so whether it meets GDPR requirements (processor terms, transfers, sub-processors) is not known. The Data Act switching and fairness provisions have not been checked against this contract. CONFIRMED: section 21 (Negotiated Clauses) appears in the Romanian version only (not in the Serbian one of the same vintage) and has both parties expressly consent to every clause, including liability limits, the right to suspend and applicable law, citing Art. 1203 of the Romanian Civil Code; this may weaken a later unfair-standard-term challenge (UNVERIFIED: Art. 1203 effect is Claude's general knowledge, for the reviewers)."
+source = "CSA sections 5.2, 15; evidence/oracle-csa-romania-v062223-en.pdf"
+
+[axes.B]             # Jurisdiction exposure
+score = 4
+finding = "UNVERIFIED: Oracle's ultimate parent is a US company, so US law (the CLOUD Act) may reach data held by Oracle entities. Not addressed in the CSA text. Mitigation CONFIRMED: Smech Labs would contract with a Romanian entity under Romanian law (section 15). Government-access, transfer and sub-processor terms are in the DPA, which was not read."
+source = "General CLOUD Act exposure of US-owned providers, not from an attached document. CSA section 15"
+
+[axes.C]             # Ownership and control
+score = 4
+finding = "CONFIRMED, favorable and contradicting the earlier assumption: for a 'Hardware Device', title transfers to the customer on delivery 'unless otherwise specified in Your order' (section 12.5). CONFIRMED: Oracle's documentation calls the Cloud@Customer hardware a 'hardware subscription' running Oracle's control plane, which suggests the order overrides the default, but the order was not seen. CONFIRMED, limits the 'brick at any time' concern: Oracle may suspend only on listed grounds (security threat, illegal act, AUP breach, false or refused payment information), with advance notice when reasonably practicable, and must keep the customer's content available during suspension (section 9.3). REPORTED by Oracle's public pages (read 2026-10-29, not saved): the Compute Cloud@Customer pricing page calls the rack 'Oracle owned and remotely managed' and Oracle's docs say Oracle installs it and 'continues to monitor and maintain the infrastructure over the lifespan of the service'. Section 12.5 applies only to hardware Oracle designates as a Hardware Device, so it probably does not apply to the rack, and the customer likely lends and does not own it (the concern Smech raised). Oracle's overview docs describe the disconnected state as unmanaged but running (instances and storage stay up; IAM changes, infrastructure management, Oracle monitoring and patching stop); no remote disable is documented. UNVERIFIED: forced decommissioning at end of term, and remote disable beyond section 9.3, depend on the order and service specifications."
+source = "CSA sections 9.3, 12.5; evidence/oracle-cac-hardware-subscription.txt; evidence/oracle-cac-subscriptions.txt"
+
+[axes.D]             # Lock-in and exit
+score = 4
+finding = "CONFIRMED: services run for the period in the order (sections 1.1, 9.2). At the end, content is made available for retrieval for a period set in the Service Specifications (not read), after which Oracle deletes it (section 9.5). CONFIRMED: Oracle's liability is capped at fees paid in the preceding 12 months, and loss of data is excluded (sections 7.1, 7.2). REPORTED by Oracle's pricing page (read, not saved): a minimum 48-month subscription. A search summary of Oracle's Customer Data and Device Retention service description (unread, UNVERIFIED for this product) suggests Oracle removes the hardware at term end unless a retention service is bought. Services and specifications may be updated but not materially reduced (section 1.2). UNVERIFIED: end-of-term hardware removal, data-export format, and any buyout."
+source = "CSA sections 1.1, 1.2, 7.1, 7.2, 9.2, 9.5. Four-year term: Oracle pricing page via search result, unread"
+
+[axes.E]             # Openness
+score = 6
+finding = "CONFIRMED in substance: the subscribed hardware runs Oracle's own control plane and base software stack. No attached document gives audit access or open interfaces to it. Hardware devices come with Oracle's operating system and integrated software licensed 'only as incorporated in' the device (sections 12.6, 12.7). Scored 6 (the severe band for a Physical item) on the absence of any openness commitment; this is the axis that sets the worst score."
+source = "CSA sections 12.6, 12.7; evidence/oracle-cac-hardware-subscription.txt"
+
+[axes.F]             # Availability and data access
+score = 3
+finding = "CONFIRMED: content stays available to the customer during a suspension (section 9.3) and for a retrieval period at the end (section 9.5). UNVERIFIED: root or console access to VMs, the retrieval period's length, and the export format, all in the Service Specifications, which were not read."
+source = "CSA sections 9.3, 9.5"
